@@ -108,6 +108,46 @@ I began with <code>WHOIS</code> to collect publicly available domain registratio
 
 ---
 
-![whois.png](/screenshots/whois.png)
+<img width="1600" height="995" alt="1" src="Screenshots/whois to to find domain name.png" />
 
 ---
+
+
+I then used **WhatWeb** to identify the technologies and server information associated with the target website. The results revealed **HTML5, a LiteSpeed web server, and HTTP responses including 301 (Moved Permanently) and 403 (Forbidden)**. These findings provided useful information about the website's technology and server configuration.
+
+
+---
+
+<img width="1600" height="995" alt="1" src="Screenshots/whatweb .png" />
+
+---
+
+I used **DIG** to perform a DNS lookup on `medirozahospital.com`. The results returned a successful response (`NOERROR`) and resolved the domain to the IPv4 address **199.188.201.16**. The query also displayed a response time of **112 milliseconds** and a TTL value of **13,670 seconds**. This information helped identify the target's IP address and verify its DNS resolution.
+
+---
+
+<img width="1600" height="995" alt="1" src="Screenshots/dig to find ip adress.png" />
+
+---
+
+I used **cURL** to retrieve and examine the website's `robots.txt` file. The results identified three paths—`/patient/`, `/staff/`, and `/old/`—that are excluded from search engine crawling. This provided useful information about the website's directory structure and highlighted potential entry points for further authorised security assessment.
+
+---
+
+<img width="1600" height="995" alt="1" src="Screenshots/curl used to find entering points.png" />
+
+---
+
+I used **WAFW00F** to identify whether a Web Application Firewall (WAF) was protecting the target website. The results indicated that the website was behind a **LiteSpeed Web Application Firewall**. This finding provided insight into the website's security infrastructure and the technology used to filter and manage incoming web requests.
+
+---
+
+<img width="1600" height="995" alt="1" src="Screenshots/waf00f.png" />
+
+---
+
+I used **DNSRecon** to enumerate the target domain's DNS records. The results identified two name servers, three mail servers, the domain's IP address, and several service records. The scan also revealed SPF and DMARC configurations, with `~all` and `p=none` policies, highlighting areas for further email security review. Additionally, the DNSSEC query returned no response, requiring further verification.
+
+---
+
+<img width="1600" height="995" alt="1" src="Screenshots/dnsrecon.png" />
