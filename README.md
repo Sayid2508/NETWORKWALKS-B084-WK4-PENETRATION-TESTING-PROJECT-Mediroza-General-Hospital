@@ -223,14 +223,14 @@ I used the **Networkwalks Hash Calculator** to extract password hashes from the 
 ---
 
 <img width="1600" height="995" alt="1" src="Screenshots/cracking patient 2.png" />
-*Password-auditing session showing `123456` matched for `patient_report_2.pdf`.*
+*Password-auditing session showing `Password` matched for `patient_report_2.pdf`.*
 
 <img width="1600" height="995" alt="1" src="Screenshots/locked patient 2.png" />
 
 ---
 
 <img width="1600" height="995" alt="1" src="Screenshots/cracking patient 3.png" />
-*Password-auditing session showing `123456` matched for `patient_report_3.pdf`.*
+*Password-auditing session showing `!@#$%^&` matched for `patient_report_3.pdf`.*
 
 <img width="1600" height="995" alt="1" src="Screenshots/locked patient 3.png" />
 
