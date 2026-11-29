@@ -25,7 +25,7 @@ A comprehensive black-box penetration testing report detailing findings across i
 
 ---
 
-⚠️ Disclaimer
+# ⚠️ Disclaimer
 
 This project was performed strictly as part of an authorized cybersecurity training engagement under the Networkwalks Cybersecurity Internship program.
 
@@ -38,7 +38,7 @@ Sensitive information discovered during the assessment has been redacted or excl
 ---
 
 
-🎯 Project Overview
+# 🎯 Project Overview
 
 This project documents a full black-box penetration testing assessment conducted against the simulated Mediroza General Hospital environment as part of Week 4 of the **Networkwalks Cybersecurity Internship — Batch B084.**
 
@@ -57,7 +57,7 @@ The engagement was completed across four milestones:
 ---
 
 
-🧭 Assessment Methodology
+## 🧭 Assessment Methodology
 
 The assessment followed a black-box methodology.
 
@@ -85,7 +85,7 @@ Remediation
 ---
 
 
-##  Tools Used
+###  Tools Used
 
 The table below lists each tool used in this report and its purpose.
 
@@ -196,7 +196,7 @@ After reviewing the patient portal's login page, I examined the reports section.
 
 ---
 
-## Milestone 2 — PDF Encryption Analysis and Password Recovery
+# Milestone 2 — PDF Encryption Analysis and Password Recovery
 
 I used the **Networkwalks Hash Calculator** to extract password hashes from the three protected PDF reports. I then copied each hash into the **Networkwalks Password Cracker** and performed password-recovery testing separately for each file. The results were used to verify access to the corresponding PDF reports.
 
@@ -236,7 +236,7 @@ I used the **Networkwalks Hash Calculator** to extract password hashes from the 
 
 ---
 
-## Milestone 3 — Critical Data Exposure on the Client Server
+# Milestone 3 — Critical Data Exposure on the Client Server
 
 ### 1. Objective
 
@@ -258,7 +258,7 @@ During the investigation, the exposed directory named `/old/` (disclosed earlier
 | **Filetype** | SQL database backup |
 | **Last modified** | 4 September 2026, 02:02 |
 
----
+
 The directory listing revealed that a database backup file was accessible through the web server without authentication. Further examination of the SQL backup identified database tables containing sensitive hospital information, including employee salary records and shareholder details. These findings demonstrated the potential impact of unauthorised access to the exposed backup.
 
 ### 3. Finding 1 — Exposure of Employee Salary Information
@@ -292,3 +292,143 @@ Further examination of the database backup identified a second table named `shar
 The records included ownership information and share classifications, including **Ordinary** and **Preferential** shares. This confirmed that the exposed backup also contained information relating to the hospital's ownership structure.
 
 **Security Impact:** Exposure of shareholder records could compromise the confidentiality of ownership arrangements and financial interests. This information could potentially be misused for impersonation, targeted fraud, or unauthorised business intelligence gathering.
+
+---
+
+### 5. Evidence Collected
+
+| Evidence | Description |
+|---|---|
+| 1 | Directory listing of `/old/`, showing the exposed SQL database backup. |
+| 2 | SQL database backup showing the structure and records of the `shareholders` table. |
+| 3 | SQL database backup showing the structure and records of the `staff` table, including salary-related fields. |
+
+---
+
+### Exploiting /old/ enumerated path
+
+I clicked and opened the file **`mediroza_db_backup_2019.sql`**.
+
+<img width="1600" height="995" alt="1" src="Screenshots/old.png" />
+
+---
+
+The opened page showed the company's database backup data.
+
+---
+
+<img width="1600" height="995" alt="1" src="Screenshots/database backup data.png" />
+
+---
+
+<img width="1600" height="995" alt="1" src="Screenshots/share.png" />
+
+---
+
+### 6. Security Findings and Risk Assessment
+
+| Finding | Risk Level | Reason |
+|---|:---:|---|
+| Exposed SQL database backup | 🔴 **Critical** | Confidential database information was accessible through a web directory. |
+| Employee salary information exposure | 🟠 **High** | Employee compensation and personal information were present in the backup. |
+| Shareholder information exposure | 🟠 **High** | Confidential ownership and shareholding information was exposed. |
+| Exposure of employee personal information | 🟠 **High** | Contact details and national identification fields were present in the database. |
+
+---
+
+### 7. Recommendations
+
+
+To address the identified database exposure and reduce the risk of unauthorised access, the following security measures are recommended:
+
+1. **Remove exposed database backups:** Ensure that database backup files are not stored in publicly accessible web directories.
+2. **Secure backup storage:** Store database backups outside the web root in access-restricted locations.
+3. **Disable directory listing:** Configure the web server to prevent visitors from viewing directory contents.
+4. **Review exposed files:** Scan the server for other publicly accessible backup files, temporary files, and outdated database copies.
+5. **Strengthen access controls:** Enforce appropriate authentication and access restrictions for confidential administrative resources.
+6. **Encrypt database backups:** Apply encryption to backup files containing sensitive employee and shareholder information.
+7. **Apply role-based access control:** Restrict access to employee salary and shareholder records according to users' job responsibilities.
+8. **Review server logs:** Examine web server access logs to identify any potential unauthorised access to the exposed backup.
+9. **Establish regular security reviews:** Implement a consistent backup management process, including periodic access reviews and security checks.
+
+---
+
+## 📂 Consolidated Findings and Proof of Exploitation
+
+### Finding 1: Exposed Patient Portal Directory Listing
+
+**Description:** The patient portal directory exposed its contents through directory listing, revealing files and application resources, including `login.php`, `portal.php`, `download.php`, `reports/`, and `error_log`.
+
+**Proof of exploitation:** Screenshot showing the accessible `/patient/` directory and its listed contents.
+
+### Finding 2: Encrypted Patient PDF Reports
+
+**Description:** Three password-protected PDF reports were identified and retrieved during the exercise. Their encryption settings were examined, and password hashes were extracted using `pdf2john`.
+
+**Proof of exploitation:** Screenshots showing the three PDF files, encryption analysis using `qpdf`, password-auditing results, and successful document access.
+
+### Finding 3: Exposed Database Backup
+
+**Description:** An accessible `/old/` directory revealed a database backup named `mediroza_db_backup_2019.sql`. Examination of the backup revealed confidential hospital database information.
+
+**Proof of exploitation:** Screenshot showing the `/old/` directory and the exposed SQL backup file.
+
+### Finding 4: Employee Salary and Personal Information Exposure
+
+**Description:** The exposed SQL backup contained a `staff` table with employee names, job titles, departments, contact details, national identification fields, and monthly salary information.
+
+**Proof of exploitation:** Screenshot showing the `staff` table structure and database records.
+
+### Finding 5: Hospital Shareholder Information Exposure
+
+**Description:** The database backup also contained a `shareholders` table with shareholder names, share percentages, number of shares held, and share classifications.
+
+**Proof of exploitation:** Screenshot showing the `shareholders` table structure and records.
+
+## 🧮 Risk Rating
+
+### Risk Evaluation Criteria
+
+| Likelihood ↓ / Impact → | Low Impact | Medium Impact | High Impact |
+|---|:---:|:---:|:---:|
+| **High Likelihood** | Medium | High | 🔴 **Critical** |
+| **Medium Likelihood** | Low | Medium | High |
+| **Low Likelihood** | Note | Low | Medium |
+
+
+### Risk Summary Table
+
+| # | Risk / Finding | Evidence / Observation | Potential Impact | Risk Level |
+|---|---|---|---|:---:|
+| 1 | Exposed Patient Portal Directory | Directory listing revealed `login.php`, `portal.php`, `download.php`, `reports/`, `error_log` | Attackers could map application structure and locate additional sensitive files | Medium |
+| 2 | Weak PDF Report Passwords | Three PDFs protected with `123456`, `password`, and `!@#$%^&` — all cracked via dictionary attack in seconds | Confidential patient pathology data exposed to anyone who obtains the file | High |
+| 3 | Exposed SQL Database Backup | `/old/` directory listing exposed `mediroza_db_backup_2019.sql` with no authentication | Full compromise of confidential hospital database content | **Critical** |
+| 4 | Employee Salary & Personal Info Exposure | `staff` table with national ID, contact details, and salary (ZAR) fields | Identity fraud, social engineering, financial scams, employee profiling | High |
+| 5 | Shareholder Information Exposure | `shareholders` table with names, share percentage, shares held, share class | Fraud, impersonation, business intelligence misuse | High |
+| 6 | DNSSEC Not Enabled | WHOIS reported DNSSEC as unsigned | Increased exposure to DNS spoofing / cache-poisoning risk | Medium |
+| 7 | Technology/Version Disclosure | WhatWeb identified LiteSpeed, custom "Mediroza CMS" v1.4.2 | Assists attacker reconnaissance and targeted exploit research | Low |
+
+## ✅ Recommendations and Remediation
+
+The following actions are recommended to address the identified vulnerabilities:
+
+1. **Disable directory listing:** Configure the web server to prevent public browsing of directory contents.
+2. **Secure the patient portal:** Implement strong authentication, proper session management, and server-side access controls.
+3. **Protect PDF reports:** Restrict report downloads to authorised users, enforce strong unique passwords instead of dictionary-guessable ones, and enforce appropriate document access controls.
+4. **Secure database backups:** Remove SQL backup files from publicly accessible directories and store them outside the web root.
+5. **Protect employee information:** Restrict access to staff records, salary information, and personal identifiers.
+6. **Protect shareholder records:** Apply role-based access controls and encryption to confidential ownership information.
+7. **Review server logs:** Investigate access to exposed directories and backup files to identify possible unauthorised access.
+8. **Enable DNSSEC** to provide cryptographic validation of DNS responses and improve DNS security.
+9. **Regular security assessments:** Conduct periodic vulnerability assessments and authorised network/web scans to identify security weaknesses on an ongoing basis.
+---
+
+
+## Author
+
+**Sayid Ahmed Mohamed Ali**  
+Cybersecurity Intern – Networkwalks
+**Internship:** Networkwalks  
+**Program/Batch:** B084-Networkwalks  
+**Domain:** Cybersecurity  
+**Week:** 04  
